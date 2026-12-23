@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1730" />
+    <title>Spor Yarışma Programı</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230b1730'/><rect x='10' y='5' width='13' height='21' rx='2' fill='%23ffd23f' transform='rotate(12 16 16)'/></svg>" />
+    <!-- sporist-sdk -->
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div class="stadium" aria-hidden="true"></div>
+
+    <main id="start" class="screen start">
+      <div class="start-main">
+        <h1>Spor <br />Yarışma <br />Programı</h1>
+        <p class="lead">15 soruda 1.000.000 puana çık.</p>
+        <button id="play" class="btn btn-go" type="button">Yarışmaya başla</button>
+      </div>
+      <div class="start-side">
+        <section class="board">
+          <h2>En iyi puanın</h2>
+          <div id="best" class="led led-yellow"></div>
+        </section>
+        <ul class="rules">
+          <li><b>5. ve 10. soru baraj.</b> Elenirsen son barajın puanı sende kalır.</li>
+          <li><b>İki jokerin var.</b> Kırmızı Kart iki yanlışı atar, Tribün oy verir.</li>
+          <li><b>İstediğin an çekil.</b> Kazandığın puanı alıp çıkarsın.</li>
+          <li><b>Bir kez geri dönebilirsin.</b> Elenirsen reklam izle, devam et.</li>
+        </ul>
+      </div>
+    </main>
+
+    <main id="game" class="screen game" hidden>
+      <div class="play">
+        <header class="top">
+          <div class="score-cell"><span class="label">Soru</span><div id="number" class="led led-yellow"></div></div>
+          <div class="score-cell score-cell-timer"><span class="label">Süre</span><div id="timer" class="led led-red" role="timer"></div></div>
+          <div class="score-cell score-cell-wide"><span class="label">Bu sorunun puanı</span><div id="worth" class="led led-green"></div></div>
+          <span id="toast" class="toast" role="status"></span>
+        </header>
+        <section class="question">
+          <span id="sport" class="sport"></span>
+          <h2 id="text" tabindex="-1"></h2>
+        </section>
+        <div id="options" class="options"></div>
+        <footer class="actions">
+          <button id="red-card" class="joker joker-card" type="button" title="İki yanlış şıkkı atar (K)">
+            <i aria-hidden="true"></i><span>Kırmızı Kart</span>
+          </button>
+          <button id="crowd" class="joker joker-crowd" type="button" title="Tribün oy verir (T)">
+            <i aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Tribüne Sor</span>
+          </button>
+          <button id="withdraw" class="btn btn-quiet" type="button">Çekil</button>
+          <button id="confirm" class="btn btn-go" type="button" disabled>Son kararım</button>
+        </footer>
+      </div>
+      <ol id="ladder" class="ladder" reversed aria-label="Puan merdiveni"></ol>
+    </main>
+
+    <main id="result" class="screen result" hidden>
+      <p id="result-reason" class="result-reason"></p>
+      <h1 id="result-title" tabindex="-1"></h1>
+      <div class="board result-board">
+        <div id="result-score" class="led led-yellow"></div>
+        <p id="result-detail"></p>
+      </div>
+      <button id="again" class="btn btn-go" type="button">Tekrar yarış</button>
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+    </main>
+
+    <button id="mute" class="mute" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" /><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" /><path class="cross" d="m16.5 9.5 5 5m0-5-5 5" /></svg>
+      <span class="sr">Ses</span>
+    </button>
+
+    <dialog id="out" class="modal" aria-labelledby="out-title">
+      <h2 id="out-title"></h2>
+      <p id="out-answer" class="modal-answer"></p>
+      <p id="out-offer"></p>
+      <p id="out-error" class="modal-error" role="alert"></p>
+      <div class="modal-actions">
+        <button id="watch" class="btn btn-go" type="button">Reklam izle, geri dön</button>
+        <button id="finish" class="btn btn-quiet" type="button"></button>
+      </div>
+    </dialog>
+
+    <dialog id="leave" class="modal" aria-labelledby="leave-title">
+      <h2 id="leave-title">Çekiliyor musun?</h2>
+      <p id="leave-text"></p>
+      <div class="modal-actions">
+        <button id="leave-yes" class="btn btn-go" type="button">Puanı al, çekil</button>
+        <button id="leave-no" class="btn btn-quiet" type="button">Yarışmaya dön</button>
+      </div>
+    </dialog>
+
+    <dialog id="ad" class="modal modal-ad" aria-labelledby="ad-title">
+      <span class="ad-tag">Tanıtım</span>
+      <h2 id="ad-title">Sporist'te sıradaki maç seni bekliyor</h2>
+      <p>Arkadaşını çağır, tarayıcıdan çıkmadan online maç oyna.</p>
+      <div class="ad-track"><div id="ad-bar"></div></div>
+      <p id="ad-status" class="ad-status"></p>
+      <div class="modal-actions">
+        <button id="ad-done" class="btn btn-go" type="button" hidden>Yarışmaya dön</button>
+        <button id="ad-cancel" class="btn btn-quiet" type="button">Vazgeç</button>
+      </div>
+    </dialog>
+  </body>
+</html>

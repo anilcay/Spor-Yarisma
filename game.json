@@ -1,0 +1,12 @@
+{
+  "title": "Spor Yarışma Programı",
+  "sport": "genel",
+  "summary": "15 spor sorusunu bil, jokerlerini doğru yerde kullan, 1.000.000 puana çık.",
+  "players": { "min": 1, "max": 1 },
+  "controls": {
+    "desktop": "Şıkka tıkla ve \"Son kararım\" de. Klavyede A, B, C, D şıkkı seçer, Enter onaylar; K Kırmızı Kart, T Tribün jokeridir.",
+    "touch": "Şıkka dokun, sonra \"Son kararım\" düğmesine bas."
+  },
+  "winning": "15 soruyu da doğru cevaplayan şampiyon olur. Elenen oyuncu son barajın puanını alır.",
+  "cover": "cover.webp"
+}
