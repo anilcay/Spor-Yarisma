@@ -8,5 +8,6 @@
     "touch": "Şıkka dokun, sonra \"Son kararım\" düğmesine bas."
   },
   "winning": "15 soruyu da doğru cevaplayan şampiyon olur. Elenen oyuncu son barajın puanını alır.",
+  "portrait": true,
   "cover": "cover.webp"
 }

@@ -55,26 +55,25 @@ function loadLocal(): SaveData {
   }
 }
 
+/** Sitede kayıt yalnızca siteden okunur ve siteye yazılır: aynı tarayıcıdaki üyelerin kaydı karışmasın. */
 export async function load(): Promise<SaveData> {
+  const site = sdk();
+  if (!site?.load) return loadLocal();
   try {
-    const timeout = new Promise((resolve) => setTimeout(resolve, 1500));
-    const remote = parse(await Promise.race([sdk()?.load?.(), timeout]));
-    if (remote) return remote;
+    return parse(await site.load()) ?? { ...EMPTY };
   } catch (e) {
     console.warn('Sporist.load', e);
+    return { ...EMPTY };
   }
-  return loadLocal();
 }
 
 export function save(data: SaveData): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify(data));
-  } catch {
-    // Gizli pencerede depolama kapalı olabilir; oyun kayıtsız sürer.
-  }
-  try {
-    Promise.resolve(sdk()?.save?.(data)).catch((e) => console.warn('Sporist.save', e));
+    const site = sdk();
+    if (site?.save) site.save(data);
+    else localStorage.setItem(KEY, JSON.stringify(data));
   } catch (e) {
-    console.warn('Sporist.save', e);
+    // Gizli pencerede depolama kapalı olabilir; oyun kayıtsız sürer.
+    console.warn('Kayıt yapılamadı', e);
   }
 }

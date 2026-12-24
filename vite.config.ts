@@ -4,6 +4,7 @@ import { defineConfig } from 'vite';
 // Tek başına çalışırken SDK yoktur, oyun kendi yedeklerini kullanır.
 export default defineConfig(({ mode }) => ({
   base: './',
+  css: { postcss: {} }, // üst klasörlerdeki postcss ayarlarını yok say
   build: { outDir: mode === 'sporist' ? 'dist-sporist' : 'dist', emptyOutDir: true },
   plugins: [
     {

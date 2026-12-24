@@ -17,17 +17,9 @@ Komut oyunu derler ve `C:\Users\Win10\Desktop\Sporist\public\games\spor-yarisma-
 npm run sporist -- "D:\klasor\Sporist"
 ```
 
-Ana Sporist sohbetine yapıştırılacak mesaj:
+Oyun 24 Aralık 2026'da sitenin "Tek kişilik" bölümüne eklendi. Maç sunucusu ve odası yoktur. Siteyle konuşan tek dosya `src/sporist.ts`; sitede kayıt yalnızca `Sporist.save()` ve `load()` ile tutulur. `game.json` içindeki `portrait: true`, telefonda dik de oynanabildiğini söyler.
 
-```
-Spor Yarışma Programı hazır, dosyaları Sporist'e kondu. Kısa adı: spor-yarisma-programi.
-Oyun tek kişilik; maç sunucusu, oda ve maç sonucu bildirimi yok. game-servers klasörüne dosya koymaz, server/games.mjs listesine eklenmesi gerekmez.
-1. src/lib/types.ts içindeki spor listesine "genel" ekle (oyun karma spor sorusu soruyor).
-2. src/data/games.ts listesine oyunu tek kişilik (min 1, max 1) olarak ekle.
-3. public/sporist-sdk.js dosyasına ödüllü reklam çağrısı ekle: Sporist.showRewardedAd() -> Promise<boolean>.
-   Reklam sonuna kadar izlendiyse true, kapatıldıysa veya gösterilemediyse false dönsün.
-4. Oyundaki src/sporist.ts dosyasının save(), load(), gameStart(), gameOver() kullanımını sporist-sdk.js ile karşılaştır.
-```
+`Sporist.showRewardedAd()` çağrısı sitede henüz yok; o eklenene kadar Sporist tanıtım ekranı çıkar.
 
 ## Reklam
 

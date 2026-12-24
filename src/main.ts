@@ -250,6 +250,7 @@ function begin(): void {
   sfx.start();
   notify('gameStart');
   run = newRun(QUESTIONS, data.seen, Math.random);
+  $('toast').classList.remove('show'); // önceki yarışmanın yazısı yeniden çıkmasın
   show('game');
   ask();
 }
